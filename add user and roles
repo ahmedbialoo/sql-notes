@@ -1,0 +1,33 @@
+✅ 1. Create the SQL Server Login (server-level)
+
+Run this in master database:
+
+USE master;
+GO
+
+CREATE LOGIN [sc]
+WITH PASSWORD = 'AOSWebSite@123',
+     CHECK_POLICY = OFF,
+     CHECK_EXPIRATION = OFF;
+GO
+
+✅ 2. Create the User in AxDB (database-level)
+USE AxDB;
+GO
+
+CREATE USER [sc] FOR LOGIN [sc];
+GO
+
+✅ 3. Grant Admin-Level Permissions on AxDB
+
+To make the user effectively an admin on AxDB:
+
+ALTER ROLE [db_owner] ADD MEMBER [sc];
+GO
+✅ 4. Grant system admin Permissions on AxDB
+Add the user to sysadmin :
+
+ALTER SERVER ROLE sysadmin ADD MEMBER [sc];
+
+
+This gives full control over the AxDB database—tables, views, stored procedures, etc.
